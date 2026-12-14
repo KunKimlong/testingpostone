@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: neakit-dashboard
+  config:
+    # Optional backend/.env file with KEY=VALUE lines (see .env.example)
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: jdbc:h2:file:./data/neakit;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 4GB
+      max-request-size: 4GB
+
+server:
+  port: ${PORT:8085}
+  tomcat:
+    max-swallow-size: -1
+
+app:
+  # Where the Next.js dashboard runs (used for CORS and post-login redirects)
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:3210}
+  # Public base URL of this backend (used to build the OAuth redirect URIs)
+  public-url: ${APP_PUBLIC_URL:http://localhost:8085}
+  storage-dir: ${APP_STORAGE_DIR:./data/uploads}
+  # When true, "Connect" creates simulated accounts and nothing is sent to TikTok/Facebook
+  demo-mode: ${APP_DEMO_MODE:false}
+  tiktok:
+    client-key: ${TIKTOK_CLIENT_KEY:}
+    client-secret: ${TIKTOK_CLIENT_SECRET:}
+    scopes: ${TIKTOK_SCOPES:user.info.basic,video.publish}
+  facebook:
+    app-id: ${FACEBOOK_APP_ID:}
+    app-secret: ${FACEBOOK_APP_SECRET:}
+    graph-version: ${FACEBOOK_GRAPH_VERSION:v24.0}
+    scopes: ${FACEBOOK_SCOPES:pages_show_list,pages_read_engagement,pages_manage_posts}

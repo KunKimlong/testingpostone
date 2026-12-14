@@ -1,0 +1,19 @@
+# backend
+backend/target/
+backend/data/
+backend/.env
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
